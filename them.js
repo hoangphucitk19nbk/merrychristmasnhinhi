@@ -28,7 +28,7 @@ css.textContent = `
   #wishbar textarea{position:absolute;left:14%;top:21%;width:72%;height:52%;padding:0;border:0;outline:0;resize:none;background:transparent;text-align:center;
     color:#ffe3ec;caret-color:#ffb8c8;text-shadow:0 0 10px rgba(255,150,185,.6);font:500 clamp(19px,5.4vw,26px)/1.5 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
   #wishbar textarea::placeholder{color:rgba(255,227,236,.5)}
-  #wishbar button{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;background:#c43a68;border:1px solid #ffb8c8;box-shadow:0 0 16px rgba(255,140,175,.45);font-size:16px;padding:6px 18px}
+  #wishbar button{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;background:#a84a66;border:1px solid #ffb8c8;box-shadow:0 0 16px rgba(255,140,175,.45);font-size:16px;padding:6px 18px}
   #surprise{bottom:calc(136px + env(safe-area-inset-bottom));width:min(92vw,380px);text-align:center;padding:12px 18px;border-radius:22px;background:rgba(28,10,30,.82);border:1px solid rgba(255,184,200,.55)}
   #surprise h3{font:400 28px 'Pinyon Script',cursive;color:#ffd5de}
   #surprise p{font-size:17px;line-height:1.5}
@@ -158,7 +158,7 @@ async function sendWish(text, done){
 }
 
 /* ông già Noel vẽ bằng mảng màu, sau đó đổi thành các hạt sáng cùng kiểu với cây thông */
-const SANTA = { r:'#ff3b46', w:'#fff1dc', f:'#ffc39a', p:'#ff7f8e', g:'#ffa8c2', y:'#ff8fb0' };
+const SANTA = { r:'#e4547a', w:'#fff1dc', f:'#ffc39a', p:'#ff7f8e', g:'#ffa8c2', y:'#ff8fb0' };
 let santaImg = null, santaData = null;
 function santaPoints(){
   if(santaData) return santaData;
@@ -231,7 +231,7 @@ function drawWish(dt){
   const got = 6.4 + h, leave = 9.2 + h;                                    // lúc nhận xong thư, lúc chào đi
   const out = smooth(leave, leave + 1.5, t);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .78*smooth(0,1,t)*(1 - smooth(leave + .6, leave + 2, t));
-  ctx.fillStyle = '#07040d'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#020103'; ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation = 'lighter';
 
   // ông già Noel hiện dần từ bụi sáng, khẽ nhấp nhô, rồi tan lên trời
@@ -373,7 +373,7 @@ function drawViolin(dt){
   const out = smooth(v.end, v.end + 2, t), z = Math.max(.65, Math.min(1.3, k));
 
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .66*smooth(0,1.2,t)*(1-out);
-  ctx.fillStyle = '#0a0612'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#030204'; ctx.fillRect(0,0,W,H);
 
   // nốt nhạc: tới lượt nào thì kéo nốt đó
   if(t >= v.next && t < v.end - .4 && (v.file || v.i < SONG.length - 1)){
@@ -499,7 +499,7 @@ function saveCard(){
   const q = DPR, c = document.createElement('canvas'), g = c.getContext('2d');
   c.width = W*q; c.height = H*q;
   if(gl) gl.drawArrays(gl.POINTS, 0, COUNT);                    // chụp ngay sau khi vẽ lại
-  g.fillStyle = '#0d0816'; g.fillRect(0,0,c.width,c.height);
+  g.fillStyle = '#070408'; g.fillRect(0,0,c.width,c.height);
   g.drawImage(glc, 0, 0); g.drawImage(cv, 0, 0);
   g.scale(q,q); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowBlur = 14;
   document.querySelectorAll('#finale [data-txt]').forEach(el => {

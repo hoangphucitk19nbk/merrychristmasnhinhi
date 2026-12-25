@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050308">
+<meta name="theme-color" content="#020102">
 <title>Merry Christmas 2026 🎄</title>
 <meta property="og:title" content="Có một món quà Giáng sinh cho bạn 🎄">
 <meta property="og:description" content="Chạm để mở nhé!">
@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:#050308}
-  body{background:radial-gradient(ellipse at 50% 52%,#2a1428 0,#10081a 45%,#050308 80%)}
+  html,body{height:100%;overflow:hidden;background:#020102}
+  body{background:radial-gradient(ellipse at 50% 52%,#160c10 0,#08050a 45%,#010102 80%)}
   body{font-family:'Dancing Script',cursive;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #top{touch-action:manipulation}
@@ -143,9 +143,9 @@ void main(){
   float T = uT;
   float midY = uBase - uH*.42;
   vec2 pos; float size = (1.5 + 2.6*r4*r4) * uS; float alpha = 0.; float z = 0.;
-  vec3 white = vec3(1.,.92,.94), gold = vec3(1.,.62,.77), red = vec3(1.,.22,.48);
-  vec3 deep = vec3(.46,.1,.27), green = vec3(.92,.34,.57), lime = vec3(1.,.68,.8);
-  vec3 col = r2 < .45 ? vec3(1.,.55,.72) : r2 < .7 ? vec3(1.,.85,.9) : r2 < .85 ? vec3(1.,.8,.5) : vec3(.78,.62,1.);   // cùng màu bụi tiên
+  vec3 white = vec3(1.,.95,.96), gold = vec3(1.,.36,.54), red = vec3(.95,.42,.56);
+  vec3 deep = vec3(.6,.4,.46), green = vec3(.96,.74,.79), lime = vec3(1.,.92,.94);
+  vec3 col = r2 < .5 ? vec3(1.,.72,.8) : vec3(1.,.93,.95);   // cùng màu bụi tiên
 
   if(role > 3.5){
     if(r4 < .3){                        // sao nhấp nháy
@@ -187,23 +187,23 @@ void main(){
     alpha = mix(alpha, (.36 + .52*edge + .25*tier*edge) * (.75 + .25*z) * twinkle, f);
     if(role < .5) size *= 1. + .16*f;
     vec3 leaf = r2 < .45 ? mix(deep, green, r2/.45) : mix(green, lime, pow((r2-.45)/.55, 2.));
-    col = mix(col, leaf, f); alpha = mix(alpha, min(1., alpha*1.3), f);
+    col = mix(col, leaf, f); alpha = mix(alpha, min(1., alpha*1.6), f); size *= 1. + .16*f*step(role, .5);
     if(role < .5 && r4 > .985){           // quả châu đỏ, vàng và đèn trắng ấm
-      vec3 orn = r1 < .4 ? red : r1 < .65 ? vec3(1.,.84,.62) : white;
-      col = mix(col, orn, f); size *= mix(1., 2.5, f); alpha = mix(alpha, .65 + .35*twinkle, f);
+      vec3 orn = r1 < .35 ? vec3(1.,.76,.83) : white;
+      col = mix(col, orn, f); size *= mix(1., 1.9, f); alpha = mix(alpha, .55 + .45*twinkle, f);
     }
 
     if(role > .5 && role < 1.5){        // dải ruy băng xoắn quanh cây
       float ra = t*TURNS*2.*PI + T*.22 + uSpin + (r2-.5)*.09;
       float rr = (1.-t)*uR*1.09 + 5.;
-      vec2 rib = vec2(uCx + cos(ra)*rr, uBase - uH*.05 - t*uH*.93 + sin(ra)*rr*.19 + (r3-.5)*(r4-.5)*uH*.05);
+      vec2 rib = vec2(uCx + cos(ra)*rr, uBase - uH*.05 - t*uH*.93 + sin(ra)*rr*.19 + (r3-.5)*(r4-.5)*uH*.022);
       float start = 11. + t*2.1;
       float m = smoothstep(start, start+.45, T);
       pos = mix(pos, rib, m);
       float head = exp(-abs(T - start - .25)*7.) * step(11., T);
-      alpha = mix(alpha, (sin(ra) > 0. ? .8 : .28) * (.75+.25*twinkle), m) + head*.8;
-      col = mix(col, mix(gold, white, r2*r2*.6), m);
-      size *= 1. + head*2. + m*.15;
+      alpha = mix(alpha, (sin(ra) > 0. ? 1. : .34) * (.82+.18*twinkle), m) + head*.8;
+      col = mix(col, mix(gold, white, r2*r2*r2*.45), m);
+      size *= 1. + head*2. + m*.95;
       z = mix(z, sin(ra), m);
     } else if(role > 1.5 && role < 2.5){   // trái tim trên đỉnh
       float q = ang;
@@ -257,11 +257,11 @@ if(gl){
   gl.linkProgram(prog); gl.useProgram(prog);
   if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(prog));
 
-  COUNT = innerWidth*innerHeight < 500000 ? 18000 : 32000;
+  COUNT = innerWidth*innerHeight < 500000 ? 30000 : 44000;
   const data = new Float32Array(COUNT*8);
   for(let i=0;i<COUNT;i++){
     const k = Math.random();
-    const role = k<.64 ? 0 : k<.77 ? 1 : k<.82 ? 2 : k<.89 ? 3 : 4;
+    const role = k<.6 ? 0 : k<.77 ? 1 : k<.82 ? 2 : k<.89 ? 3 : 4;
     const t = role===1 ? Math.random() : 1-Math.sqrt(Math.random()*.985);
     const rad = Math.random()<.62 ? rnd(1,.8) : Math.sqrt(Math.random())*.82;
     data.set([t, rnd(TAU), rad, Math.random(), Math.random(), Math.random(), role, Math.random()], i*8);
@@ -319,7 +319,7 @@ function layout(){
 function moonPos(){ return { x: W*(land?.9:.85), y: H*(land?.13:.36), r: Math.min(W,H)*.045 }; }
 function drawMoon(){
   const m = moonPos(), a = smooth(9, 12, T);
-  if(!a) return;
+  return;
   const g = ctx.createRadialGradient(m.x,m.y,m.r*.4,m.x,m.y,m.r*4);
   g.addColorStop(0,`rgba(255,196,212,${.28*a})`); g.addColorStop(1,'rgba(255,196,212,0)');
   ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(m.x-m.r*4, m.y-m.r*4, m.r*8, m.r*8);
