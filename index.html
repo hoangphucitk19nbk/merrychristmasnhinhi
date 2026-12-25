@@ -13,21 +13,21 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden;background:#050308}
   body{font-family:'Dancing Script',cursive;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-  #stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 52%,#2a1428 0,#10081a 45%,#050308 80%);transition:opacity 1.8s cubic-bezier(.45,0,.55,1);cursor:pointer}
+  #stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 52%,#0f2a1e 0,#08140f 45%,#030806 80%);transition:opacity 1.8s cubic-bezier(.45,0,.55,1);cursor:pointer}
   #stage.fade{opacity:0;z-index:4;pointer-events:none}
   #stage.gone{display:none}
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
   .text{position:absolute;left:0;right:0;text-align:center;padding:0 16px;transition:opacity 1.2s ease;pointer-events:none}
   header{top:15%}
-  h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(34px,min(9.5vw,8vh),72px);color:#fff0f3;text-shadow:0 0 10px rgba(255,170,195,.8),0 0 30px rgba(255,120,160,.4)}
+  h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(34px,min(9.5vw,8vh),72px);color:#fff6dc;text-shadow:0 0 10px rgba(255,214,120,.8),0 0 30px rgba(255,180,70,.4)}
   footer{top:70%}
-  #hint{font-size:clamp(20px,min(6vw,3.6vh),28px);color:#f3dbe2;animation:breathe 1.8s ease-in-out infinite}
+  #hint{font-size:clamp(20px,min(6vw,3.6vh),28px);color:#ffe9b8;animation:breathe 1.8s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.45}}
   .opening .text{opacity:0}
 
   /* ===== Hộp quà mềm như video mẫu: nắp lơ lửng ===== */
   #gift{--s:min(64vw,36vh,290px);position:absolute;left:50%;top:52%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border:0;background:none;cursor:pointer}
-  #gift:focus-visible{outline:2px dashed #ffb3c4;outline-offset:12px;border-radius:50%}
+  #gift:focus-visible{outline:2px dashed #ffd98a;outline-offset:12px;border-radius:50%}
   #gift svg{width:100%;height:100%;overflow:visible;display:block;animation:hien 1.6s ease both}
   @keyframes hien{from{opacity:0;transform:translateY(14px)}}
   .float{animation:float 4.6s ease-in-out infinite}
@@ -58,18 +58,18 @@
   <button id="gift" aria-label="Open your gift">
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <defs>
-        <radialGradient id="halo"><stop offset="0" stop-color="#ffd9e2" stop-opacity=".34"/><stop offset=".55" stop-color="#ffb9cc" stop-opacity=".1"/><stop offset="1" stop-color="#ffb9cc" stop-opacity="0"/></radialGradient>
-        <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f7e1e6"/></linearGradient>
-        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edd3da"/><stop offset="1" stop-color="#d5b1be"/></linearGradient>
-        <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0d9"/><stop offset="1" stop-color="#f2a7b8"/></linearGradient>
-        <linearGradient id="silk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb0bf"/><stop offset="1" stop-color="#d98fa3"/></linearGradient>
-        <radialGradient id="inside" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#ffdccb"/><stop offset="1" stop-color="#d59aaa"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".34"/><stop offset=".55" stop-color="#ffd27a" stop-opacity=".1"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2333f"/><stop offset="1" stop-color="#bd1f2d"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a81a27"/><stop offset="1" stop-color="#86121d"/></linearGradient>
+        <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e9b23f"/></linearGradient>
+        <linearGradient id="silk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfa93a"/><stop offset="1" stop-color="#b98222"/></linearGradient>
+        <radialGradient id="inside" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#ffd99a"/><stop offset="1" stop-color="#c8862f"/></radialGradient>
       </defs>
       <circle cx="100" cy="112" r="112" fill="url(#halo)"/>
 
       <!-- thân hộp -->
       <g class="float" stroke-linejoin="round" stroke-width="3.5">
-        <path fill="url(#inside)" stroke="#fbe9ed" d="M46 118L118 104L156 114L84 129Z"/>
+        <path fill="url(#inside)" stroke="#f0b34a" d="M46 118L118 104L156 114L84 129Z"/>
         <path fill="url(#shade)" stroke="url(#shade)" d="M46 119L84 129L85 180L48 167Z"/>
         <path fill="url(#lit)" stroke="url(#lit)" d="M84 129L156 115L153 164L85 180Z"/>
         <path fill="url(#silk2)" d="M60 123L71 126L72 175L62 171Z"/>
@@ -81,13 +81,13 @@
         <path fill="url(#lit)" stroke="url(#lit)" d="M38 72L118 54L164 66L82 86Z"/>
         <path fill="url(#shade)" stroke="url(#shade)" d="M38 73L82 87L82 105L39 90Z"/>
         <path fill="url(#lit)" stroke="url(#lit)" d="M82 87L164 67L163 85L82 105Z"/>
-        <path fill="#f9c3ce" d="M55 77.5L66 81L147 61.5L136 58.5Z"/>
-        <path fill="#f9c3ce" d="M115 78L128 75L83 62L70 65Z"/>
+        <path fill="#ffd773" d="M55 77.5L66 81L147 61.5L136 58.5Z"/>
+        <path fill="#ffd773" d="M115 78L128 75L83 62L70 65Z"/>
         <path fill="url(#silk2)" d="M55 77.5L66 81L66 100L56 96.5Z"/>
         <path fill="url(#silk)" d="M115 78L128 75L128 94.5L115 98Z"/>
         <g fill="none" stroke-linecap="round">
           <path stroke="url(#silk)" stroke-width="6.5" d="M99 69C84 66 62 50 68 39C76 28 96 50 99 69C102 48 119 29 130 36C141 46 119 67 99 69"/>
-          <path stroke="#fff3f5" stroke-width="1.6" opacity=".85" d="M70 40C76 34 86 43 92 52M109 47C116 37 126 33 131 39"/>
+          <path stroke="#fff6d6" stroke-width="1.6" opacity=".85" d="M70 40C76 34 86 43 92 52M109 47C116 37 126 33 131 39"/>
           <path stroke="url(#silk)" stroke-width="5" d="M97 71Q88 76 80 75M101 71Q109 75 118 70"/>
         </g>
         <ellipse fill="url(#silk)" cx="99" cy="69" rx="6.5" ry="5"/>
@@ -125,7 +125,7 @@ function sprite(color, star){
   }
   return c;
 }
-const SPR = [sprite('#ffb3cb'), sprite('#ffe3ec'), sprite('#ffd9a0'), sprite('#d9b8ff'), sprite('#ffe9b8', true), sprite('#ffc4d8', true)];
+const SPR = [sprite('#ff5a5a'), sprite('#fff1c4'), sprite('#ffc247'), sprite('#4fe08a'), sprite('#ffe9b8', true), sprite('#8ff0b0', true)];
 let W, H, cx, cy, motes = [], drift = [], emitting = 0, emitted = 0, last = performance.now(), shoots = [], nextShoot = .6;
 function size(){
   const q = Math.min(devicePixelRatio||1, 1.5); W = innerWidth; H = innerHeight; cx = W/2; cy = H*.52;
@@ -152,7 +152,7 @@ function frame(now){
     if(m.t > m.life){ shoots.splice(i,1); continue; }
     m.x -= m.v*.86*dt; m.y += m.v*.5*dt;
     const g = ctx.createLinearGradient(m.x, m.y, m.x + 95, m.y - 55);
-    g.addColorStop(0, '#fff'); g.addColorStop(.3, 'rgba(255,205,220,.6)'); g.addColorStop(1, 'rgba(255,205,220,0)');
+    g.addColorStop(0, '#fff'); g.addColorStop(.3, 'rgba(255,222,150,.6)'); g.addColorStop(1, 'rgba(255,222,150,0)');
     ctx.globalAlpha = Math.min(1, m.t*8, (m.life - m.t)*3); ctx.strokeStyle = g; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + 95, m.y - 55); ctx.stroke();
     ctx.drawImage(SPR[1], m.x - 7, m.y - 7, 14, 14);

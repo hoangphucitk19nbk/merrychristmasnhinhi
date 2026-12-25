@@ -69,7 +69,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <svg viewBox="0 0 54 54" aria-hidden="true">
       <path d="M17 27H36M29 19L37 27L29 35" fill="none" stroke="#fff6e4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
       <path fill="#7fc79a" opacity=".75" d="M27 9C23 4 17 5 14 6C17 7 17 9 15 11C19 12 24 12 27 9ZM27 9C31 4 37 5 40 6C37 7 37 9 39 11C35 12 30 12 27 9Z"/>
-      <circle cx="27" cy="9" r="2.6" fill="#ff8c9e"/>
+      <circle cx="27" cy="9" r="2.6" fill="#e2333f"/>
     </svg></button></div>
 `);
 $('f2').textContent = toName || 'You';

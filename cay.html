@@ -12,7 +12,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden;background:#050308}
-  body{background:radial-gradient(ellipse at 50% 52%,#2a1428 0,#10081a 45%,#050308 80%)}
+  body{background:radial-gradient(ellipse at 50% 52%,#0f2a1e 0,#08140f 45%,#030806 80%)}
   body{font-family:'Dancing Script',cursive;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #top{touch-action:manipulation}
@@ -145,7 +145,7 @@ void main(){
   vec2 pos; float size = (1.5 + 2.6*r4*r4) * uS; float alpha = 0.; float z = 0.;
   vec3 white = vec3(1.,.96,.86), gold = vec3(1.,.72,.22), red = vec3(1.,.1,.12);
   vec3 deep = vec3(.015,.34,.14), green = vec3(.05,.66,.22), lime = vec3(.42,.9,.34);
-  vec3 col = r2 < .45 ? vec3(1.,.55,.72) : r2 < .7 ? vec3(1.,.85,.9) : r2 < .85 ? vec3(1.,.8,.5) : vec3(.78,.62,1.);   // cùng màu bụi tiên
+  vec3 col = r2 < .45 ? vec3(.18,.8,.4) : r2 < .7 ? vec3(1.,.95,.8) : r2 < .85 ? vec3(1.,.75,.25) : vec3(1.,.22,.2);   // cùng màu bụi tiên
 
   if(role > 3.5){
     if(r4 < .3){                        // sao nhấp nháy
