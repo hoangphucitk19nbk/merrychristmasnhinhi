@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050308">
+<meta name="theme-color" content="#030806">
 <title>A Christmas gift for you 🎁</title>
 <meta property="og:title" content="A Christmas gift for you 🎁">
 <meta property="og:description" content="Tap to open it!">
@@ -105,9 +105,9 @@ const params = new URLSearchParams(hash.slice(1) || location.search);
 $('title').append('A gift for you,', document.createElement('br'), params.get('ten') || 'Nhi Nhi'); $('title').firstChild.remove();
 
 /* Tải trước trang cây thông (đứng chờ) để chuyển cảnh liền mạch và phát được nhạc */
-const target = 'cay.html' + location.search + hash;
+const target = 'cay.html' + (location.search || '?v=3') + hash;
 const tree = $('tree');
-tree.src = 'cay.html?cho=1' + hash + (hash ? '' : params.toString() ? '#' + params : '');
+tree.src = 'cay.html?cho=1&v=3' + hash + (hash ? '' : params.toString() ? '#' + params : '');
 
 /* ---------- Bụi tiên: hạt sáng mềm và sao lấp lánh ---------- */
 const cv = $('fx'), ctx = cv.getContext('2d');

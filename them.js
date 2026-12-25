@@ -24,7 +24,7 @@ css.textContent = `
   #next svg{display:block;width:100%;height:100%;animation:nhun 2.6s ease-in-out infinite}
   @keyframes nhun{50%{transform:translateX(3px)}}
   #wishbar{top:max(3vh,env(safe-area-inset-top));bottom:auto;width:min(94vw,470px,66vh);aspect-ratio:4/5;padding:0;border:0;border-radius:0;
-    background:url(thiep.svg) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+    background:url(thiep.svg?v=3) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
   #wishbar textarea{position:absolute;left:14%;top:21%;width:72%;height:52%;padding:0;border:0;outline:0;resize:none;background:transparent;text-align:center;
     color:#ffeec2;caret-color:#ffd873;text-shadow:0 0 10px rgba(255,210,110,.6);font:500 clamp(19px,5.4vw,26px)/1.5 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
   #wishbar textarea::placeholder{color:rgba(255,238,194,.5)}
