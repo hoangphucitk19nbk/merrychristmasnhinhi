@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020102">
+<meta name="theme-color" content="#050308">
 <title>Merry Christmas 2026 🎄</title>
 <meta property="og:title" content="Có một món quà Giáng sinh cho bạn 🎄">
 <meta property="og:description" content="Chạm để mở nhé!">
@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:#020102}
-  body{background:radial-gradient(ellipse at 50% 52%,#160c10 0,#08050a 45%,#010102 80%)}
+  html,body{height:100%;overflow:hidden;background:#050308}
+  body{background:radial-gradient(ellipse at 50% 52%,#2a1428 0,#10081a 45%,#050308 80%)}
   body{font-family:'Dancing Script',cursive;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   #top{touch-action:manipulation}
@@ -20,19 +20,19 @@
   #msg{position:fixed;left:0;right:0;top:max(3vh,env(safe-area-inset-top));padding:0 18px;text-align:center;pointer-events:none}
   #msg>*{opacity:0}
   #msg.show>*{opacity:1}
-  h1{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15;font-size:clamp(36px,min(12.5vw,6.4vh),90px);color:#fff0f3;
-     text-shadow:0 0 10px rgba(255,170,195,.85),0 0 30px rgba(255,120,160,.45)}
+  h1{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15;font-size:clamp(36px,min(12.5vw,6.4vh),90px);color:#fff6dc;
+     text-shadow:0 0 10px rgba(255,214,120,.85),0 0 30px rgba(255,180,70,.45)}
   h1 span{display:inline-block;white-space:nowrap}
-  #line{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffb8c8;font-size:12px;transition:opacity 1.5s 4s}
-  #line::before,#line::after{content:'';width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,184,200,.6))}
+  #line{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffd98a;font-size:12px;transition:opacity 1.5s 4s}
+  #line::before,#line::after{content:'';width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,217,138,.6))}
   #line::after{transform:scaleX(-1)}
-  #to{font-weight:500;letter-spacing:.02em;font-size:clamp(19px,min(5.6vw,3.2vh),30px);color:#ffeef1;margin-top:4px;transition:opacity 1.5s 4.6s}
-  #wish{font-size:clamp(14px,min(4vw,2vh),22px);line-height:1.6;max-width:28em;margin:6px auto 0;color:#f3e6ea}
-  #from{font-family:'Pinyon Script',cursive;font-size:clamp(24px,4.2vmin,36px);color:#ffb8c8;margin-top:2px}
+  #to{font-weight:500;letter-spacing:.02em;font-size:clamp(19px,min(5.6vw,3.2vh),30px);color:#fff6e6;margin-top:4px;transition:opacity 1.5s 4.6s}
+  #wish{font-size:clamp(14px,min(4vw,2vh),22px);line-height:1.6;max-width:28em;margin:6px auto 0;color:#eef3ea}
+  #from{font-family:'Pinyon Script',cursive;font-size:clamp(24px,4.2vmin,36px);color:#ffd98a;margin-top:2px}
   #from:empty{display:none}
   .ch{opacity:0}
   #pen{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px;border-radius:50%;pointer-events:none;opacity:0;
-       background:radial-gradient(circle,#fff 0 9%,#ffb8c8 22%,transparent 70%)}
+       background:radial-gradient(circle,#fff 0 9%,#ffd98a 22%,transparent 70%)}
 
   /* màn ngang: chữ nằm bên phải cây */
   body.land #msg{left:auto;right:1.5vw;width:33vw;top:44%;transform:translateY(-50%);padding:0}
@@ -44,23 +44,23 @@
   nav{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px}
   nav{opacity:0;transition:opacity 1.5s}
   body.done nav{opacity:1}
-  button{font:500 13px 'Dancing Script',cursive;color:#fff;background:rgba(40,18,32,.65);border:1px solid rgba(255,200,214,.25);
+  button{font:500 13px 'Dancing Script',cursive;color:#fff;background:rgba(12,40,28,.65);border:1px solid rgba(255,225,160,.25);
     border-radius:99px;min-height:40px;padding:8px 14px;cursor:pointer;transition:border-color .25s,background .25s}
-  button:hover,button:focus-visible{border-color:#ffb8c8;background:rgba(84,36,62,.85)}
-  button.on{border-color:#ffb8c8;color:#ffd5de}
+  button:hover,button:focus-visible{border-color:#ffd98a;background:rgba(24,72,48,.85)}
+  button.on{border-color:#ffd98a;color:#ffe9b8}
   @media (max-width:430px){nav{gap:6px}button{font-size:12px;padding:8px 10px}}
 
-  dialog{margin:auto;width:min(92vw,360px);border:1px solid rgba(255,184,200,.6);border-radius:18px;padding:20px;background:#1e0f1b;color:#fff;font-family:inherit}
+  dialog{margin:auto;width:min(92vw,360px);border:1px solid rgba(255,217,138,.6);border-radius:18px;padding:20px;background:#0d2218;color:#fff;font-family:inherit}
   dialog::backdrop{background:rgba(5,2,8,.75)}
   dialog[open]{animation:hien .7s cubic-bezier(.2,.8,.3,1)}
   dialog[open]::backdrop{animation:mo .7s ease}
   @keyframes hien{from{opacity:0;transform:translateY(16px) scale(.97)}}
   @keyframes mo{from{opacity:0}}
-  dialog h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:30px;color:#ffd5de;margin-bottom:10px;text-align:center}
+  dialog h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:30px;color:#ffe9b8;margin-bottom:10px;text-align:center}
   label{display:block;font-size:13px;margin-bottom:10px}
-  input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#0e070d;color:#fff;font:500 16px 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
+  input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#07140e;color:#fff;font:500 16px 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
   .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-  #note{font-size:12px;color:#ffb8c8;margin-top:8px;word-break:break-all}
+  #note{font-size:12px;color:#ffd98a;margin-top:8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -143,9 +143,9 @@ void main(){
   float T = uT;
   float midY = uBase - uH*.42;
   vec2 pos; float size = (1.5 + 2.6*r4*r4) * uS; float alpha = 0.; float z = 0.;
-  vec3 white = vec3(1.,.95,.96), gold = vec3(1.,.36,.54), red = vec3(.95,.42,.56);
-  vec3 deep = vec3(.6,.4,.46), green = vec3(.96,.74,.79), lime = vec3(1.,.92,.94);
-  vec3 col = r2 < .5 ? vec3(1.,.72,.8) : vec3(1.,.93,.95);   // cùng màu bụi tiên
+  vec3 white = vec3(1.,.96,.86), gold = vec3(1.,.72,.22), red = vec3(1.,.1,.12);
+  vec3 deep = vec3(.015,.34,.14), green = vec3(.05,.66,.22), lime = vec3(.42,.9,.34);
+  vec3 col = r2 < .45 ? vec3(1.,.55,.72) : r2 < .7 ? vec3(1.,.85,.9) : r2 < .85 ? vec3(1.,.8,.5) : vec3(.78,.62,1.);   // cùng màu bụi tiên
 
   if(role > 3.5){
     if(r4 < .3){                        // sao nhấp nháy
@@ -187,23 +187,23 @@ void main(){
     alpha = mix(alpha, (.36 + .52*edge + .25*tier*edge) * (.75 + .25*z) * twinkle, f);
     if(role < .5) size *= 1. + .16*f;
     vec3 leaf = r2 < .45 ? mix(deep, green, r2/.45) : mix(green, lime, pow((r2-.45)/.55, 2.));
-    col = mix(col, leaf, f); alpha = mix(alpha, min(1., alpha*1.6), f); size *= 1. + .16*f*step(role, .5);
+    col = mix(col, leaf, f); alpha = mix(alpha, min(1., alpha*1.3), f);
     if(role < .5 && r4 > .985){           // quả châu đỏ, vàng và đèn trắng ấm
-      vec3 orn = r1 < .35 ? vec3(1.,.76,.83) : white;
-      col = mix(col, orn, f); size *= mix(1., 1.9, f); alpha = mix(alpha, .55 + .45*twinkle, f);
+      vec3 orn = r1 < .45 ? red : r1 < .8 ? gold : white;
+      col = mix(col, orn, f); size *= mix(1., 2.5, f); alpha = mix(alpha, .65 + .35*twinkle, f);
     }
 
     if(role > .5 && role < 1.5){        // dải ruy băng xoắn quanh cây
       float ra = t*TURNS*2.*PI + T*.22 + uSpin + (r2-.5)*.09;
       float rr = (1.-t)*uR*1.09 + 5.;
-      vec2 rib = vec2(uCx + cos(ra)*rr, uBase - uH*.05 - t*uH*.93 + sin(ra)*rr*.19 + (r3-.5)*(r4-.5)*uH*.022);
+      vec2 rib = vec2(uCx + cos(ra)*rr, uBase - uH*.05 - t*uH*.93 + sin(ra)*rr*.19 + (r3-.5)*(r4-.5)*uH*.05);
       float start = 11. + t*2.1;
       float m = smoothstep(start, start+.45, T);
       pos = mix(pos, rib, m);
       float head = exp(-abs(T - start - .25)*7.) * step(11., T);
-      alpha = mix(alpha, (sin(ra) > 0. ? 1. : .34) * (.82+.18*twinkle), m) + head*.8;
-      col = mix(col, mix(gold, white, r2*r2*r2*.45), m);
-      size *= 1. + head*2. + m*.95;
+      alpha = mix(alpha, (sin(ra) > 0. ? .8 : .28) * (.75+.25*twinkle), m) + head*.8;
+      col = mix(col, mix(gold, white, r2*r2*.6), m);
+      size *= 1. + head*2. + m*.15;
       z = mix(z, sin(ra), m);
     } else if(role > 1.5 && role < 2.5){   // trái tim trên đỉnh
       float q = ang;
@@ -214,7 +214,7 @@ void main(){
       float m = smoothstep(13.4 + r1*.8, 14.5 + r1*.8, T);
       pos = mix(pos, heart, m);
       alpha = mix(alpha, (r2<.55 ? .8 : .35)*twinkle, m);
-      col = mix(col, mix(red, white, r4*r4*.7), m);
+      col = mix(col, mix(red, vec3(1.,.55,.45), r4*r4*.7), m);
       z = mix(z, 0., m);
     } else if(role > 2.5){                 // các vòng sáng dưới gốc
       float ring = 1.05 + floor(r2*3.)*.34 + (r3-.5)*.08;
@@ -223,7 +223,7 @@ void main(){
       float m = smoothstep(8. + r1, 9.4 + r1, T);
       pos = mix(cloud, floorP, m);
       alpha = mix(alpha, (.16 + .2*twinkle) * (r2<.34 ? 1.6 : 1.), m);
-      col = mix(col, mix(vec3(.86,.34,.55), vec3(1.,.55,.72), r4), m);
+      col = mix(col, mix(vec3(.3,.55,.55), vec3(1.,.82,.45), r4*r4), m);
       z = 0.;
     }
   }
@@ -257,11 +257,11 @@ if(gl){
   gl.linkProgram(prog); gl.useProgram(prog);
   if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(prog));
 
-  COUNT = innerWidth*innerHeight < 500000 ? 30000 : 44000;
+  COUNT = innerWidth*innerHeight < 500000 ? 18000 : 32000;
   const data = new Float32Array(COUNT*8);
   for(let i=0;i<COUNT;i++){
     const k = Math.random();
-    const role = k<.6 ? 0 : k<.77 ? 1 : k<.82 ? 2 : k<.89 ? 3 : 4;
+    const role = k<.64 ? 0 : k<.77 ? 1 : k<.82 ? 2 : k<.89 ? 3 : 4;
     const t = role===1 ? Math.random() : 1-Math.sqrt(Math.random()*.985);
     const rad = Math.random()<.62 ? rnd(1,.8) : Math.sqrt(Math.random())*.82;
     data.set([t, rnd(TAU), rad, Math.random(), Math.random(), Math.random(), role, Math.random()], i*8);
@@ -289,7 +289,7 @@ function sprite(color){
   r.addColorStop(0,'#fff'); r.addColorStop(.18,color); r.addColorStop(.45,color+'44'); r.addColorStop(1,color+'00');
   g.fillStyle = r; g.fillRect(0,0,32,32); return s;
 }
-const SP = { pink: sprite('#ff8fb0'), white: sprite('#ffe6ec'), deep: sprite('#e0568a') };
+const SP = { pink: sprite('#ffc247'), white: sprite('#fff1c4'), deep: sprite('#4fe08a') };
 function dot(img,x,y,s,a=1){ ctx.globalAlpha = a; ctx.drawImage(img, x-s/2, y-s/2, s, s); }
 function burst(x,y,n,power){
   for(let i=0;i<n;i++){
@@ -319,11 +319,11 @@ function layout(){
 function moonPos(){ return { x: W*(land?.9:.85), y: H*(land?.13:.36), r: Math.min(W,H)*.045 }; }
 function drawMoon(){
   const m = moonPos(), a = smooth(9, 12, T);
-  return;
+  if(!a) return;
   const g = ctx.createRadialGradient(m.x,m.y,m.r*.4,m.x,m.y,m.r*4);
-  g.addColorStop(0,`rgba(255,196,212,${.28*a})`); g.addColorStop(1,'rgba(255,196,212,0)');
+  g.addColorStop(0,`rgba(255,236,190,${.28*a})`); g.addColorStop(1,'rgba(255,236,190,0)');
   ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(m.x-m.r*4, m.y-m.r*4, m.r*8, m.r*8);
-  ctx.fillStyle = `rgba(255,228,235,${.85*a})`; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,TAU); ctx.fill();
+  ctx.fillStyle = `rgba(255,246,220,${.85*a})`; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,TAU); ctx.fill();
 }
 /* ---------- Sao băng bay nhanh theo từng đợt ---------- */
 let meteors = [], nextWave = 1.5;
@@ -348,7 +348,7 @@ function drawMeteors(dt){
     const a = Math.min(1, m.t*8, (m.life-m.t)*3), v = Math.hypot(m.vx,m.vy);
     const tx = m.x - m.vx/v*m.len, ty = m.y - m.vy/v*m.len;
     const g = ctx.createLinearGradient(m.x,m.y,tx,ty);
-    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,190,210,.65)'); g.addColorStop(1,'rgba(255,170,200,0)');
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,222,150,.65)'); g.addColorStop(1,'rgba(150,200,255,0)');
     ctx.globalAlpha = a; ctx.strokeStyle = g; ctx.lineWidth = m.w;
     ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(tx,ty); ctx.stroke();
     dot(SP.white, m.x, m.y, m.w*7, a);

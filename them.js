@@ -3,9 +3,9 @@
 (() => {
 const css = document.createElement('style');
 css.textContent = `
-  #hud{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:none;white-space:nowrap;padding:8px 18px;border-radius:99px;background:rgba(36,14,28,.92);border:1px solid #ffb8c8;font-size:19px}
+  #hud{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:none;white-space:nowrap;padding:8px 18px;border-radius:99px;background:rgba(8,26,18,.92);border:1px solid #ffd98a;font-size:19px}
   #toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translate(-50%,12px);width:max-content;max-width:88vw;padding:10px 18px;border-radius:22px;
-         background:rgba(10,34,24,.94);border:1px solid rgba(255,184,200,.55);font-size:17px;text-align:center;opacity:0;transition:.4s;pointer-events:none}
+         background:rgba(10,34,24,.94);border:1px solid rgba(255,217,138,.55);font-size:17px;text-align:center;opacity:0;transition:.4s;pointer-events:none}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   /* mũi tên đi tiếp, ô điều ước và thẻ quà đều nằm ở phía dưới */
   #next,#wishbar,#surprise{position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .9s ease,transform .9s ease,visibility 0s .9s}
@@ -20,25 +20,25 @@ css.textContent = `
   #next button{pointer-events:auto;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,236,205,.45);
     background:rgba(255,255,255,.07);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 0 18px rgba(255,200,160,.22)}
   #next button:hover{background:rgba(255,255,255,.14)}
-  #next button:focus-visible{outline:2px dashed #ffb8c8}
+  #next button:focus-visible{outline:2px dashed #ffd98a}
   #next svg{display:block;width:100%;height:100%;animation:nhun 2.6s ease-in-out infinite}
   @keyframes nhun{50%{transform:translateX(3px)}}
   #wishbar{top:max(3vh,env(safe-area-inset-top));bottom:auto;width:min(94vw,470px,66vh);aspect-ratio:4/5;padding:0;border:0;border-radius:0;
     background:url(thiep.svg) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
   #wishbar textarea{position:absolute;left:14%;top:21%;width:72%;height:52%;padding:0;border:0;outline:0;resize:none;background:transparent;text-align:center;
-    color:#ffe3ec;caret-color:#ffb8c8;text-shadow:0 0 10px rgba(255,150,185,.6);font:500 clamp(19px,5.4vw,26px)/1.5 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
-  #wishbar textarea::placeholder{color:rgba(255,227,236,.5)}
-  #wishbar button{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;background:#a84a66;border:1px solid #ffb8c8;box-shadow:0 0 16px rgba(255,140,175,.45);font-size:16px;padding:6px 18px}
-  #surprise{bottom:calc(136px + env(safe-area-inset-bottom));width:min(92vw,380px);text-align:center;padding:12px 18px;border-radius:22px;background:rgba(28,10,30,.82);border:1px solid rgba(255,184,200,.55)}
-  #surprise h3{font:400 28px 'Pinyon Script',cursive;color:#ffd5de}
+    color:#ffeec2;caret-color:#ffd873;text-shadow:0 0 10px rgba(255,210,110,.6);font:500 clamp(19px,5.4vw,26px)/1.5 'Dancing Script',cursive;user-select:text;-webkit-user-select:text}
+  #wishbar textarea::placeholder{color:rgba(255,238,194,.5)}
+  #wishbar button{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;background:#b4233c;border:1px solid #ffd873;box-shadow:0 0 16px rgba(255,200,90,.45);font-size:16px;padding:6px 18px}
+  #surprise{bottom:calc(136px + env(safe-area-inset-bottom));width:min(92vw,380px);text-align:center;padding:12px 18px;border-radius:22px;background:rgba(28,10,30,.82);border:1px solid rgba(255,217,138,.55)}
+  #surprise h3{font:400 28px 'Pinyon Script',cursive;color:#ffe9b8}
   #surprise p{font-size:17px;line-height:1.5}
   #finale{position:fixed;left:0;right:0;top:0;display:none;text-align:center;padding:max(3vh,env(safe-area-inset-top)) 16px 40px;pointer-events:none;
           background:linear-gradient(rgba(10,6,18,.85) 60%,transparent)}
   #finale.show{display:block;animation:mo 1.4s ease}
-  #finale [data-txt]{display:block;font-family:'Pinyon Script',cursive;line-height:1.15;color:#fff0f3;text-shadow:0 0 12px rgba(255,170,195,.9),0 0 36px rgba(255,120,160,.55)}
+  #finale [data-txt]{display:block;font-family:'Pinyon Script',cursive;line-height:1.15;color:#fff6dc;text-shadow:0 0 12px rgba(255,214,120,.9),0 0 36px rgba(255,170,60,.55)}
   #f1{font-size:clamp(44px,min(13vw,9vh),110px)}
-  #f2{font-size:clamp(56px,min(18vw,12vh),150px);color:#ffc2d4}
-  #finale #f3{font-family:'Dancing Script',cursive;font-size:clamp(17px,min(4.6vw,2.6vh),26px);color:#f3e6ea;margin-top:6px;text-shadow:0 1px 8px #000}
+  #f2{font-size:clamp(56px,min(18vw,12vh),150px);color:#ffe29a}
+  #finale #f3{font-family:'Dancing Script',cursive;font-size:clamp(17px,min(4.6vw,2.6vh),26px);color:#eef3ea;margin-top:6px;text-shadow:0 1px 8px #000}
   #save{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));min-height:34px;padding:5px 12px;font-size:12px;opacity:0;visibility:hidden}
   #save.show{opacity:1;visibility:visible}
   body.land #surprise{left:auto;right:1.5vw;width:33vw;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateY(16px)}
@@ -67,8 +67,8 @@ document.body.insertAdjacentHTML('beforeend', `
   <div id="surprise" role="status"><h3></h3><p></p></div>
   <div id="next"><div class="txt"><div class="dots"></div><b></b></div><button type="button">
     <svg viewBox="0 0 54 54" aria-hidden="true">
-      <path d="M17 27H36M29 19L37 27L29 35" fill="none" stroke="#fff0f3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
-      <path fill="#ffb3c4" opacity=".75" d="M27 9C23 4 17 5 14 6C17 7 17 9 15 11C19 12 24 12 27 9ZM27 9C31 4 37 5 40 6C37 7 37 9 39 11C35 12 30 12 27 9Z"/>
+      <path d="M17 27H36M29 19L37 27L29 35" fill="none" stroke="#fff6e4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+      <path fill="#7fc79a" opacity=".75" d="M27 9C23 4 17 5 14 6C17 7 17 9 15 11C19 12 24 12 27 9ZM27 9C31 4 37 5 40 6C37 7 37 9 39 11C35 12 30 12 27 9Z"/>
       <circle cx="27" cy="9" r="2.6" fill="#ff8c9e"/>
     </svg></button></div>
 `);
@@ -158,7 +158,7 @@ async function sendWish(text, done){
 }
 
 /* ông già Noel vẽ bằng mảng màu, sau đó đổi thành các hạt sáng cùng kiểu với cây thông */
-const SANTA = { r:'#e4547a', w:'#fff1dc', f:'#ffc39a', p:'#ff7f8e', g:'#ffa8c2', y:'#ff8fb0' };
+const SANTA = { r:'#ff3b46', w:'#fff1dc', f:'#ffc39a', p:'#ff7f8e', g:'#3fd47a', y:'#ffc94a' };
 let santaImg = null, santaData = null;
 function santaPoints(){
   if(santaData) return santaData;
@@ -231,7 +231,7 @@ function drawWish(dt){
   const got = 6.4 + h, leave = 9.2 + h;                                    // lúc nhận xong thư, lúc chào đi
   const out = smooth(leave, leave + 1.5, t);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .78*smooth(0,1,t)*(1 - smooth(leave + .6, leave + 2, t));
-  ctx.fillStyle = '#020103'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#07040d'; ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation = 'lighter';
 
   // ông già Noel hiện dần từ bụi sáng, khẽ nhấp nhô, rồi tan lên trời
@@ -273,7 +273,7 @@ function drawWish(dt){
     const [, by] = wish.at(120, 292), size = Math.max(24, Math.min(38, W*.072));
     ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = say;
     ctx.font = `600 ${size}px 'Dancing Script', cursive`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.shadowColor = '#ff8fb0'; ctx.shadowBlur = 16; ctx.fillStyle = '#ffe3ec';
+    ctx.shadowColor = '#ffc94a'; ctx.shadowBlur = 16; ctx.fillStyle = '#ffeec2';
     ctx.fillText('Santa got your wish ✨', W/2, by + bob + (1-say)*14);
     ctx.restore();
   }
@@ -326,7 +326,7 @@ function drawGlyphs(dt){
     const n = glyphs[i];
     if((n.t += dt) > 2.4){ glyphs.splice(i,1); continue; }
     ctx.globalAlpha = smooth(0,.2,n.t)*(1 - smooth(1.4,2.4,n.t));
-    ctx.font = `${n.s}px serif`; ctx.fillStyle = '#ffd5de';
+    ctx.font = `${n.s}px serif`; ctx.fillStyle = '#ffe3a8';
     ctx.fillText(n.c, n.x + n.vx*n.t + Math.sin(n.t*4)*8, n.y - 70*n.t);
   }
 }
@@ -373,7 +373,7 @@ function drawViolin(dt){
   const out = smooth(v.end, v.end + 2, t), z = Math.max(.65, Math.min(1.3, k));
 
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .66*smooth(0,1.2,t)*(1-out);
-  ctx.fillStyle = '#030204'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#0a0612'; ctx.fillRect(0,0,W,H);
 
   // nốt nhạc: tới lượt nào thì kéo nốt đó
   if(t >= v.next && t < v.end - .4 && (v.file || v.i < SONG.length - 1)){
@@ -499,12 +499,12 @@ function saveCard(){
   const q = DPR, c = document.createElement('canvas'), g = c.getContext('2d');
   c.width = W*q; c.height = H*q;
   if(gl) gl.drawArrays(gl.POINTS, 0, COUNT);                    // chụp ngay sau khi vẽ lại
-  g.fillStyle = '#070408'; g.fillRect(0,0,c.width,c.height);
+  g.fillStyle = '#0d0816'; g.fillRect(0,0,c.width,c.height);
   g.drawImage(glc, 0, 0); g.drawImage(cv, 0, 0);
   g.scale(q,q); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowBlur = 14;
   document.querySelectorAll('#finale [data-txt]').forEach(el => {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
-    g.font = `${s.fontSize} ${s.fontFamily}`; g.fillStyle = s.color; g.shadowColor = el.id === 'f3' ? '#000' : '#ff8fb0';
+    g.font = `${s.fontSize} ${s.fontFamily}`; g.fillStyle = s.color; g.shadowColor = el.id === 'f3' ? '#000' : '#ffb646';
     const lines = [''];
     el.textContent.split(' ').forEach(w => { const n = lines[lines.length-1], t = n ? n+' '+w : w; if(n && g.measureText(t).width > r.width + 2) lines.push(w); else lines[lines.length-1] = t; });
     lines.forEach((l,i) => g.fillText(l, r.left + r.width/2, r.top + r.height*(i+.5)/lines.length));
